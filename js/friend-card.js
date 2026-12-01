@@ -1,25 +1,31 @@
-// =========================================================
-// Issue #2: Add Friend card  [Easy]
-// Card on the page: "People You May Know"
-// Edit ONLY this file. Do not change index.html or style.css.
-// =========================================================
-//
-// Elements you will use (already in index.html):
-//   #friendBtn                                   the Add Friend button
-//   #friendStatus                                the status text that says Stranger
-//
-// What to build:
-//   1. Select #friendBtn and #friendStatus.
-//   2. Create a variable isFriend = false.
-//   3. On click, flip isFriend.
-//   4. If they are friends: status text "Friends" with the class "friends", button text
-//      "Remove Friend" with the class "added".
-//   5. If not: status text "Stranger" (remove "friends"), button text "Add Friend" (remove
-//      "added").
-//
-// Concepts: click events, a true/false variable, textContent, classList.toggle or add/remove, the ternary operator
-// Bonus (optional): Show a small message "Friend request sent!" in the status for 2 seconds (setTimeout) before it changes to "Friends".
-// =========================================================
 
-// Write your code below this line
+ // =========================================================
+ // Issue #2: Add Friend card
+ // =========================================================
 
+ // 1. Select HTML elements
+ const friendBtn = document.querySelector("#friendBtn");
+ const friendStatus = document.querySelector("#friendStatus");
+
+ // 2. Initial friend status
+ let isFriend = false;
+
+ // 3. Add click event
+ friendBtn.addEventListener("click", function () {
+
+     // 4. Toggle friend status
+     isFriend = !isFriend;
+
+     // 5. Update status text
+     friendStatus.textContent = isFriend ? "Friends" : "Stranger";
+
+     // 6. Update status CSS class
+     friendStatus.classList.toggle("friends", isFriend);
+
+     // 7. Update button text
+     friendBtn.textContent = isFriend ? "Remove Friend" : "Add Friend";
+
+     // 8. Update button CSS class
+     friendBtn.classList.toggle("added", isFriend);
+
+ });
